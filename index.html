@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Product Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>QuickShop Dashboard</h1>
+      <p>Browse, search, and filter dynamic API products in real-time</p>
+    </header>
+
+    <!-- Controls Panel (Search & Filters) -->
+    <section class="controls-panel">
+      <!-- Search Input -->
+      <div class="control-group search-box">
+        <label for="search-input">Search Products</label>
+        <input type="text" id="search-input" placeholder="Type product name...">
+      </div>
+
+      <!-- Category Filter -->
+      <div class="control-group">
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="all">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="jewelery">Jewelery</option>
+          <option value="men's clothing">Men's Clothing</option>
+          <option value="women's clothing">Women's Clothing</option>
+        </select>
+      </div>
+
+      <!-- Price Sort Filter -->
+      <div class="control-group">
+        <label for="sort-filter">Sort By Price</label>
+        <select id="sort-filter">
+          <option value="default">Default</option>
+          <option value="low-to-high">Low to High</option>
+          <option value="high-to-low">High to Low</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main Dynamic Layout Container -->
+    <main id="products-grid" class="products-grid">
+      <div class="loading-state">Fetching latest products...</div>
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
