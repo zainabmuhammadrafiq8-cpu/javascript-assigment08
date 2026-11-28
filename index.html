@@ -3,52 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Commerce Product Dashboard</title>
+  <title>QuickShop — Modern Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="container">
-    <header>
+    <!-- Centered Header -->
+    <header class="dashboard-header">
+      <span class="badge">60 Curated Products</span>
       <h1>QuickShop Dashboard</h1>
-      <p>Browse, search, and filter dynamic API products in real-time</p>
+      <p>Type in the search bar to find and view products immediately</p>
+      <div class="stats-pill" id="results-count">Showing 60 Products</div>
     </header>
 
-    <!-- Controls Panel (Search & Filters) -->
+    <!-- Controls Panel (Search + Sort + Appearance) -->
     <section class="controls-panel">
-      <!-- Search Input -->
+      <!-- Search Box -->
       <div class="control-group search-box">
         <label for="search-input">Search Products</label>
-        <input type="text" id="search-input" placeholder="Type product name...">
+        <div class="input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search any product name or word..." autocomplete="off">
+          <button type="button" id="clear-search" class="clear-btn" title="Clear search" hidden>×</button>
+        </div>
       </div>
 
-      <!-- Category Filter -->
+      <!-- Sort Filter -->
       <div class="control-group">
-        <label for="category-filter">Category</label>
-        <select id="category-filter">
-          <option value="all">All Categories</option>
-          <option value="electronics">Electronics</option>
-          <option value="jewelery">Jewelery</option>
-          <option value="men's clothing">Men's Clothing</option>
-          <option value="women's clothing">Women's Clothing</option>
-        </select>
-      </div>
-
-      <!-- Price Sort Filter -->
-      <div class="control-group">
-        <label for="sort-filter">Sort By Price</label>
+        <label for="sort-filter">Sort By</label>
         <select id="sort-filter">
-          <option value="default">Default</option>
-          <option value="low-to-high">Low to High</option>
-          <option value="high-to-low">High to Low</option>
+          <option value="default">Featured</option>
+          <option value="low-to-high">Price: Low to High</option>
+          <option value="high-to-low">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
         </select>
+      </div>
+
+      <!-- Theme Switcher & Reset -->
+      <div class="control-group action-group">
+        <label>Appearance</label>
+        <div class="action-buttons">
+          <button type="button" id="theme-toggle" class="theme-btn" title="Switch Light/Dark Theme">
+            <span id="theme-icon">☾</span>
+            <span id="theme-text">Dark Mode</span>
+          </button>
+          <button type="button" id="reset-all-btn" class="icon-reset-btn" title="Reset Search & Sort">
+            ↻
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Main Dynamic Layout Container -->
-    <main id="products-grid" class="products-grid">
-      <div class="loading-state">Fetching latest products...</div>
-    </main>
+    <!-- Products Grid -->
+    <main id="products-grid" class="products-grid"></main>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div id="product-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <button id="close-modal" class="modal-close">×</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
   </div>
 
   <script src="index.js"></script>
